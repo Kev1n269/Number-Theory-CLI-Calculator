@@ -46,9 +46,21 @@ while True:
                 print("Digite a base: ")
                 base=cin_number()
                 print("digite o expoente: ")
-                exp=cin_number()
+                exp=0
+                while True:
+                    exp=cin_number()
+                    if exp>=0:
+                        break
+                    else:
+                        print("Expoente inválido. Por favor insira um número positivo")
                 print("digite o modulo: ")
-                mod=cin_number()
+                mod=0
+                while True:
+                    mod=cin_number()
+                    if mod>0:
+                        break
+                    else:
+                        print("modulo inválido. Por favor insira um número positivo diferente de 0")
                 print(f"Resultado: {base} elevado a {exp} mod {mod} igual a {modular_exponentiation(base,exp,mod)}")
                 break
 
@@ -56,7 +68,13 @@ while True:
                 print("Digite o número: ")
                 n=cin_number()
                 print("digite o modulo: ")
-                m=cin_number()
+                m=0
+                while True:
+                    m=cin_number()
+                    if m>0:
+                        break
+                    else:
+                        print("modulo inválido. Por favor insira um número positivo diferente de 0")
                 inv=modular_inverse(n,m)
                 if inv!=-1:
                     print(f"Resultado: o inverso modular de {n} mod {m} é {modular_inverse(n,m)}")

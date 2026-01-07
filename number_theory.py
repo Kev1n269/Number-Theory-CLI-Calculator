@@ -8,9 +8,11 @@ def get_gcd(a, b):
 def get_lcm(a, b):
     gcd=get_gcd(a,b)
 
-    return a*b/gcd
+    return int(a*b/gcd)
 
 def is_prime(n):
+    if n < 2: 
+        return False
     for i in range(2,int(n**0.5)+1):
         if n%i==0:
             return False
@@ -32,8 +34,8 @@ def modular_exponentiation(base, exp, mod):
         if a==0:
             return 0
         ans=modular_multiplication(int(a/2),b)
-        
-        if a%2:
+        ans*=2
+        if a%2==1:
             ans+=b
         
         return ans%mod
@@ -44,7 +46,7 @@ def modular_exponentiation(base, exp, mod):
     ans=modular_exponentiation(base,int(exp/2),mod)
     ans=modular_multiplication(ans, ans)
 
-    if exp%2:
+    if exp%2==1:
         ans=modular_multiplication(ans,base)
     
     return ans
